@@ -1,0 +1,167 @@
+/*
+ * VÉNORA design system
+ * --------------------
+ * Tailwind CSS v4 is configured directly in CSS with the @theme block below.
+ * Every token defined here becomes a utility class automatically,
+ * e.g. --color-ink -> `text-ink`, `bg-ink`, `border-ink`.
+ */
+@import "tailwindcss";
+
+@theme {
+  /* Colour palette */
+  --color-white: #ffffff;
+  --color-cream: #f5f5f2;       /* secondary background */
+  --color-ink: #171717;         /* primary text */
+  --color-muted: #6b6b6b;       /* secondary text — a touch darker than #777 so small text passes WCAG AA */
+  --color-accent: #a58a68;      /* brand accent — decorative use and large text */
+  --color-accent-dark: #7d6446; /* accent for small text (AA contrast on white and cream) */
+  --color-line: #e5e5e5;        /* borders and dividers */
+  --color-sale: #9b2c2c;        /* discount / error red, used sparingly */
+  --color-success: #2f6f4f;
+
+  /* Typography */
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Motion */
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-fade-up: fade-up 0.6s var(--ease-soft) both;
+  --animate-fade-in: fade-in 0.25s ease-out both;
+  --animate-slide-in-right: slide-in-right 0.35s var(--ease-soft) both;
+  --animate-slide-in-left: slide-in-left 0.35s var(--ease-soft) both;
+  --animate-toast-in: toast-in 0.3s var(--ease-soft) both;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes slide-in-right {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+  }
+  @keyframes slide-in-left {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(0); }
+  }
+  @keyframes toast-in {
+    from { opacity: 0; transform: translateY(12px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+}
+
+/* ---------- Base styles ---------- */
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white font-sans text-ink;
+    overflow-x: hidden; /* guard against accidental horizontal scroll on mobile */
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-serif font-normal tracking-tight;
+  }
+
+  /* One consistent, clearly visible keyboard focus style across the whole site. */
+  :focus-visible {
+    outline: 2px solid var(--color-accent-dark);
+    outline-offset: 2px;
+  }
+
+  /* Leave room for the sticky header when jumping to #anchors */
+  [id] {
+    scroll-margin-top: 6.5rem;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: white;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ---------- Reusable component classes ---------- */
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10;
+  }
+
+  /* Small uppercase label used above headings */
+  .eyebrow {
+    @apply text-[11px] font-medium uppercase tracking-[0.25em] text-accent-dark;
+  }
+
+  /* Buttons — subtle 2px radius, uppercase, generous letter-spacing */
+  /* Shared base for every button variant. (Tailwind v4 can't @apply a custom class,
+     so the variants share this rule through a selector list instead.) */
+  .btn-primary,
+  .btn-outline,
+  .btn-light,
+  .btn-ghost-light {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-[2px] px-7 py-3
+      text-xs font-medium uppercase tracking-[0.18em] transition-colors duration-300
+      disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply bg-ink text-white hover:bg-accent-dark;
+  }
+  .btn-outline {
+    @apply border border-ink bg-transparent text-ink hover:bg-ink hover:text-white;
+  }
+  .btn-light {
+    @apply bg-white text-ink hover:bg-ink hover:text-white;
+  }
+  .btn-ghost-light {
+    @apply border border-white/80 text-white hover:bg-white hover:text-ink;
+  }
+
+  /* Text link with animated underline */
+  .link-underline {
+    @apply relative inline-block after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-full
+      after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300
+      hover:after:scale-x-100;
+  }
+
+  /* Form controls */
+  .form-label {
+    @apply mb-1.5 block text-xs font-medium uppercase tracking-[0.12em] text-ink;
+  }
+  .form-input {
+    @apply block min-h-11 w-full rounded-[2px] border border-line bg-white px-4 py-2.5 text-sm text-ink
+      placeholder:text-muted/70 transition-colors focus:border-ink focus:outline-none
+      aria-[invalid=true]:border-sale;
+  }
+  .form-error {
+    @apply mt-1.5 text-xs text-sale;
+  }
+
+  /* Hide scrollbars on horizontal scrollers while keeping them scrollable */
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
