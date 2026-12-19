@@ -2,7 +2,7 @@
 
 > **Define Your Style. Own Your Look.**
 
-**🔗 Live demo: [venora-store-iota.vercel.app](https://venora-store-iota.vercel.app)**
+**🔗 Live demo: [venora-fashion.vercel.app](https://venora-fashion.vercel.app)**
 
 VÉNORA is a complete, multi-page fashion e-commerce front end for a fictional contemporary clothing brand. It is built with **React, Vite and Tailwind CSS**. It includes a full product catalogue with search, filters and sorting, product pages, a persistent shopping cart and wishlist, a demo checkout with order confirmation, and a contact page.
 
