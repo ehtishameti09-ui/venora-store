@@ -10,6 +10,45 @@ VÉNORA is a complete, multi-page fashion e-commerce front end for a fictional c
 
 ---
 
+## Screenshots
+
+![VÉNORA home page with the editorial hero: "Style that speaks. Quality that lasts."](docs/screenshots/home.jpg)
+
+<table>
+  <tr>
+    <td width="50%">
+      <img src="docs/screenshots/featured.jpg" alt="Featured products grid with sale badges, ratings and Add to Cart buttons" />
+      <p align="center"><b>Featured products</b></p>
+    </td>
+    <td width="50%">
+      <img src="docs/screenshots/products.jpg" alt="Shop page filtered to Women, with the filter sidebar and a removable filter chip" />
+      <p align="center"><b>Shop with search, filters & sorting</b></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <img src="docs/screenshots/product-details.jpg" alt="Product page for the Belted Wool Trench Coat with gallery, colour and size selectors" />
+      <p align="center"><b>Product details</b></p>
+    </td>
+    <td width="50%">
+      <img src="docs/screenshots/cart.jpg" alt="Shopping bag with three items, free shipping and the VENORA10 promo code applied" />
+      <p align="center"><b>Shopping bag & order summary</b></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <img src="docs/screenshots/checkout.jpg" alt="Checkout form with contact details, shipping address and order summary" />
+      <p align="center"><b>Demo checkout</b></p>
+    </td>
+    <td width="50%">
+      <img src="docs/screenshots/mobile.jpg" alt="Three mobile screens: home page, product grid and product page" />
+      <p align="center"><b>Fully responsive on mobile</b></p>
+    </td>
+  </tr>
+</table>
+
+---
+
 ## Features
 
 | Area | What it does |
@@ -76,6 +115,7 @@ venora-store/
 ├── index.html               # HTML shell: fonts, default meta tags
 ├── vite.config.js           # React + Tailwind plugins
 ├── vercel.json              # SPA fallback so deep links work on Vercel
+├── docs/screenshots/        # Images used in this README
 ├── public/
 │   ├── favicon.svg
 │   └── images/placeholder.svg   # shown if a product image fails to load
